@@ -25,18 +25,14 @@ message CategoryResponse {
     Category category = 1;
 }
 
-service CategoryService {
-    rpc CreateCategory(CreateCategoryRequest) returns (CategoryResponse);
-    rpc GetCategories(blank) returns (CategoryList);
-}
-/*
-service CourseCategoryService {
-    rpc CreateCourseCategory(CreateCourseCategoryRequest) returns (CreateCourseCategoryResponse);
-    rpc GetCourseCategories(GetCourseCategoriesRequest) returns (GetCourseCategoriesResponse);
-    rpc GetCourseCategory(GetCourseCategoryRequest) returns (GetCourseCategoryResponse);
-    rpc UpdateCourseCategory(UpdateCourseCategoryRequest) returns (UpdateCourseCategoryResponse);
-    rpc DeleteCourseCategory(DeleteCourseCategoryRequest) returns (DeleteCourseCategoryResponse);
+message CategoryIdRequest {
+    string id = 1;
 }
 
-message CreateCourseCategoryRequest {
-*/
+service CategoryService {
+    rpc CreateCategory(CreateCategoryRequest) returns (CategoryResponse);
+    rpc CreateCategoryStream(stream CreateCategoryRequest) returns (CategoryList); // Create multiple categories in a single request then (ctrl + D on evans) send the response
+    rpc CreateCategoryStreamBidirectional(stream CreateCategoryRequest) returns (stream Category); // Creating and receiving multiples categories bidirectionally (create x response x create x response and so on)
+    rpc GetCategories(blank) returns (CategoryList);
+    rpc GetCategory(CategoryIdRequest) returns (Category);
+}

@@ -257,6 +257,50 @@ func (x *CategoryResponse) GetCategory() *Category {
 	return nil
 }
 
+type CategoryIdRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CategoryIdRequest) Reset() {
+	*x = CategoryIdRequest{}
+	mi := &file_proto_course_category_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CategoryIdRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CategoryIdRequest) ProtoMessage() {}
+
+func (x *CategoryIdRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_course_category_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CategoryIdRequest.ProtoReflect.Descriptor instead.
+func (*CategoryIdRequest) Descriptor() ([]byte, []int) {
+	return file_proto_course_category_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *CategoryIdRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
 var File_proto_course_category_proto protoreflect.FileDescriptor
 
 const file_proto_course_category_proto_rawDesc = "" +
@@ -275,10 +319,15 @@ const file_proto_course_category_proto_rawDesc = "" +
 	"categories\x18\x01 \x03(\v2\f.pb.CategoryR\n" +
 	"categories\"<\n" +
 	"\x10CategoryResponse\x12(\n" +
-	"\bcategory\x18\x01 \x01(\v2\f.pb.CategoryR\bcategory2\x82\x01\n" +
+	"\bcategory\x18\x01 \x01(\v2\f.pb.CategoryR\bcategory\"#\n" +
+	"\x11CategoryIdRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id2\xcf\x02\n" +
 	"\x0fCategoryService\x12A\n" +
-	"\x0eCreateCategory\x12\x19.pb.CreateCategoryRequest\x1a\x14.pb.CategoryResponse\x12,\n" +
-	"\rGetCategories\x12\t.pb.blank\x1a\x10.pb.CategoryListB\rZ\vinternal/pbb\x06proto3"
+	"\x0eCreateCategory\x12\x19.pb.CreateCategoryRequest\x1a\x14.pb.CategoryResponse\x12E\n" +
+	"\x14CreateCategoryStream\x12\x19.pb.CreateCategoryRequest\x1a\x10.pb.CategoryList(\x01\x12P\n" +
+	"!CreateCategoryStreamBidirectional\x12\x19.pb.CreateCategoryRequest\x1a\f.pb.Category(\x010\x01\x12,\n" +
+	"\rGetCategories\x12\t.pb.blank\x1a\x10.pb.CategoryList\x122\n" +
+	"\vGetCategory\x12\x15.pb.CategoryIdRequest\x1a\f.pb.CategoryB\rZ\vinternal/pbb\x06proto3"
 
 var (
 	file_proto_course_category_proto_rawDescOnce sync.Once
@@ -292,23 +341,30 @@ func file_proto_course_category_proto_rawDescGZIP() []byte {
 	return file_proto_course_category_proto_rawDescData
 }
 
-var file_proto_course_category_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_proto_course_category_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_proto_course_category_proto_goTypes = []any{
 	(*Blank)(nil),                 // 0: pb.blank
 	(*Category)(nil),              // 1: pb.Category
 	(*CreateCategoryRequest)(nil), // 2: pb.CreateCategoryRequest
 	(*CategoryList)(nil),          // 3: pb.CategoryList
 	(*CategoryResponse)(nil),      // 4: pb.CategoryResponse
+	(*CategoryIdRequest)(nil),     // 5: pb.CategoryIdRequest
 }
 var file_proto_course_category_proto_depIdxs = []int32{
 	1, // 0: pb.CategoryList.categories:type_name -> pb.Category
 	1, // 1: pb.CategoryResponse.category:type_name -> pb.Category
 	2, // 2: pb.CategoryService.CreateCategory:input_type -> pb.CreateCategoryRequest
-	0, // 3: pb.CategoryService.GetCategories:input_type -> pb.blank
-	4, // 4: pb.CategoryService.CreateCategory:output_type -> pb.CategoryResponse
-	3, // 5: pb.CategoryService.GetCategories:output_type -> pb.CategoryList
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
+	2, // 3: pb.CategoryService.CreateCategoryStream:input_type -> pb.CreateCategoryRequest
+	2, // 4: pb.CategoryService.CreateCategoryStreamBidirectional:input_type -> pb.CreateCategoryRequest
+	0, // 5: pb.CategoryService.GetCategories:input_type -> pb.blank
+	5, // 6: pb.CategoryService.GetCategory:input_type -> pb.CategoryIdRequest
+	4, // 7: pb.CategoryService.CreateCategory:output_type -> pb.CategoryResponse
+	3, // 8: pb.CategoryService.CreateCategoryStream:output_type -> pb.CategoryList
+	1, // 9: pb.CategoryService.CreateCategoryStreamBidirectional:output_type -> pb.Category
+	3, // 10: pb.CategoryService.GetCategories:output_type -> pb.CategoryList
+	1, // 11: pb.CategoryService.GetCategory:output_type -> pb.Category
+	7, // [7:12] is the sub-list for method output_type
+	2, // [2:7] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name
 	2, // [2:2] is the sub-list for extension extendee
 	0, // [0:2] is the sub-list for field type_name
@@ -325,7 +381,7 @@ func file_proto_course_category_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_course_category_proto_rawDesc), len(file_proto_course_category_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
